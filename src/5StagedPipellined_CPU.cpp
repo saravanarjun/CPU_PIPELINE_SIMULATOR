@@ -1,6 +1,19 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+vector<string> loadInstructions(const string &filename) {
+    vector<string> instructions;
+    ifstream file(filename);
+    string line;
+
+    while (getline(file, line)) {
+        if (!line.empty())
+            instructions.push_back(line);
+    }
+
+    return instructions;
+}
+
 enum OPcode { RType, ITypeArith, ITypeLoad, BType, SType, JALType, JALRType, UnknownType };
 
 unordered_map<string, OPcode> OPcode_map = {
@@ -444,19 +457,7 @@ public:
 };
 
 int main() {
-    vector<string> instructions = {
-       "00000000001100010000000010110011", // add x1, x2, x3   (R)
-        "01000000000100001000001010110011", // sub x4, x1, x1   (R)
-        "00000000010000100000001100110011", // add x6, x4, x4   (R)
-        "00000000011000110000001110110011", // add x7, x6, x6   (R)
-        "00000000011100111000010000010011", // addi x8, x7, 7    (I)
-        "00000000100001000000010010000011", // lw x9, 8(x8)     (I-load)
-        "00000000100101001010010100100011", // sw x9, 12(x8)    (S)
-        "00000000100001001000010001100011", // beq x8, x9, 16   (B)
-        // branch target (PC + 16)
-        "00000000101001001000010100110011", // add x10, x8, x9  (R)
-        "00000000101001010000010110110011"  // add x11, x10, x10 (R)
-    };
+    vector<string> instructions = loadInstructions("examples/sample_input.txt");
 
     PipelineCPU cpu(instructions);
 
